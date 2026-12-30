@@ -27,6 +27,9 @@ Selected debugging and architecture postmortems from **Mrs Butter Wants to Fly**
   - Removed the shadowed duplicate `is_on_floor()` block and added a `Vector2.UP` normal fallback on floor buffered launches.
 - **Trade-off:** Aiming and airborne states hold small transient drag flags (`started_from_coyote`, `is_air_dragging`), and cancelling a normal sticky-wall aim still re-enters `WallStuckState.enter()` (kept intentionally—see [05 — Tech Debt](./05-tech-debt-roadmap.md)). In exchange, zero sibling-state references exist anywhere in the player FSM.
 
+![Coyote time and buffered jump chaining with instant butter stain and trail feedback](./assets/coyote-buffer-chain.gif)
+*Chained buffered launch triggering `"Jump"` SFX, `ButterTrail`, and surface butter stain on the exact contact frame via `Player.launched`.*
+
 ---
 
 ## 3. Hitch-Free Scene Transitions on Web via Threaded `ResourceLoader`
@@ -35,6 +38,9 @@ Selected debugging and architecture postmortems from **Mrs Butter Wants to Fly**
 - **Root Cause:** Synchronous scene loading stalls the main thread inside the same frame loop running UI tweens and shader uniforms, especially noticeable in WASM/HTML5 exports.
 - **Solution:** Rewrote `TransitionManager.change_level()` (and routed `reload_level()` through it) to keep the screen masked at `circle_size = 0.0` while `_load_scene_async()` calls `ResourceLoader.load_threaded_request()` and polls `load_threaded_get_status()` every `process_frame`. Once `THREAD_LOAD_LOADED` returns, it swaps scenes with `change_scene_to_packed()` (falling back to `change_scene_to_file()` on failure), awaits one `process_frame` so `_ready()` runs, computes the new spawn focus automatically, and only then animates `play_iris_in()`.
 - **Trade-off:** Adds a few frames of invisible loading behind the black iris and requires a fallback path if a scene path isn't registered or threaded loading fails, but eliminates mid-animation freezes and guarantees accurate spawn-point iris centering.
+
+![Threaded ResourceLoader scene transition masked behind focus-aware iris shader](./assets/iris-transition.gif)
+*Web build transition: `ResourceLoader.load_threaded_request()` finishes behind the closed iris before reopening centered on the new spawn point.*
 
 ---
 

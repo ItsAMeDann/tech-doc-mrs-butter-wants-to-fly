@@ -108,6 +108,9 @@ Entering a `ButterSpill` `Area2D` triggers an animated restoration launchpad ("c
 3. Tweens an arc jump into `CelupPoint` (`dip_duration = 0.35`, `min_jump_height = 90.0`), plays `"InterButterBowlDrop"`, waits `0.5s`, resets `dummy_butter_sprite.frame = 0` (`eye_sprite.frame = 12`, scale `Vector2.ONE`, position `Vector2.ZERO`), and plays `"InterButterBowlHeal"`.
 4. Tweens an exit arc to `EndPoint` (`launch_duration = 0.55`), then restores player position/rotation, resets `set_slice_index(0)`, re-centers `Camera2D`, reparents `ButterTrail` back (guarded against `null`), re-enables the FSM, and clears `is_refilling`.
 
+![ButterSpill celup refill animation restoring Mrs Butter from depleted slice to frame 0](./assets/butter-spill-celup.gif)
+*`ButterSpill` celup sequence: freezes player, reparents `ButterTrail`, animates `DummyButterSprite` into `CelupPoint`, resets slice frame to `0`, and launches to `EndPoint`.*
+
 ---
 
 ## 4. Transitions & Timekeeping

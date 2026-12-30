@@ -8,7 +8,9 @@
 
 **Quick Links:** [Play on itch.io](https://itsamedann.itch.io/mrs-butter-wants-to-fly) · [System Architecture](./docs/01-architecture.md)
 
-> **Backend Status Note:** The live Supabase leaderboard instance is currently **paused/inactive** while the project is outside active live-ops. In the web build, leaderboard requests will show an empty/error state until reactivated. See a capture of the populated board in [Engineering Case Studies](./docs/03-case-studies.md) (or `./docs/assets/leaderboard-live.png`).
+> **Backend Status Note:** The live Supabase leaderboard instance is currently **paused/inactive** while the project is outside active live-ops. In the web build, leaderboard requests will show an empty/error state until reactivated. See a capture of the populated board in [Engineering Case Studies](./docs/03-case-studies.md) (or `./docs/assets/leaderboard-live.jpeg`).
+
+![Populated Supabase leaderboard capture showing (YOU) highlight and YourScore banner](./docs/assets/leaderboard-live.jpeg)
 
 ---
 

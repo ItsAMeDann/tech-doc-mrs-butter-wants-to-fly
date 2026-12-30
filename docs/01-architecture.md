@@ -129,6 +129,10 @@ flowchart LR
 | `ButterJuice.owner` | `Player` | `ButterJuice` | Uses `owner as Player`; `ButterJuice` must live inside the `Player` scene |
 | `FiniteStateMachine` | `FiniteStateMachine` (`addons/finite_state_machine/`) | `Player`, `ButterJuice`, `ButterSpill` | Third-party Godot plugin **FiniteStateMachine by iamyoki**; must expose `disabled`, `current_state`, and signal `transitioned(from, to)` |
 
+![Player scene tree showing FiniteStateMachine, grace timers, and ButterJuice hierarchy](./assets/tree-player.png)
+
+*`Player` scene tree: `CoyoteTimer` and `JumpBufferTimer` sit directly under `Player` so state scripts stay decoupled from each other.*
+
 ### `LevelManager` (`level_manager.gd` — `Node2D`, `class_name LevelManager`)
 
 | Requirement | Type / Name | Notes |
@@ -138,6 +142,9 @@ flowchart LR
 | Camera zoom | Forced in `_ready()` | `camera_2d.zoom = Vector2.ONE * 0.75` |
 | Spawn guard | `spawn_point` placement | `ButterJuice` suppresses stain/squash/SFX on initial spawn settle via `awaiting_spawn_settle` |
 
+![LevelLimits node setup mapping WorldBoundaryShape2D normals to Camera2D limits](./assets/tree-level-limits.png)
+*Automatic `Camera2D` bounds derived from the four `WorldBoundaryShape2D` normals inside `LevelLimits`.*
+
 ### `ButterSpill` (`butter_spill.gd` — `Area2D`)
 
 | Requirement | Type / Name | Notes |
@@ -146,6 +153,9 @@ flowchart LR
 | `DummyButterSprite/EyeSprite` | `Sprite2D` | Scaled/offset using `frame_index / 17.0` (must stay synced with `max_slices - 1`) |
 | `CelupPoint` | `Marker2D` | Target dip position and rotation inside the butter spill |
 | `EndPoint` | `Marker2D` | Exit position and rotation where control returns to `Player` |
+
+![ButterSpill scene tree with DummyButterSprite, CelupPoint, and EndPoint](./assets/tree-butter-spill.png)
+*`ButterSpill` node contract used for the dip-and-arc refill sequence.*
 
 ### `LeaderboardMenu` (`LeaderboardMenu.gd` — `Control`)
 
@@ -165,6 +175,9 @@ Transient particles (butter stains, death bursts, impact FX) are **not** bare `G
 - **Lifecycle child:** `AnimationPlayer` that triggers/times the burst and calls `queue_free()` on the root `Node2D` after the timeout
 
 Because each prefab owns its own cleanup via `AnimationPlayer`, `JuiceManager` only instantiates and transforms it without polling particle lifetimes or holding references. *(The persistent `ButterTrail` on `Player` is the exception—it stays attached and toggles `emitting`.)*
+
+![One-shot VFX particle prefab tree showing Node2D root, one-shot emitter, and AnimationPlayer queue_free track](./assets/tree-particle-prefab.png)
+*Self-cleaning VFX prefab layout in `res://VFX/Particles/`: `AnimationPlayer` calls `queue_free()` on the root `Node2D` after emission ends.*
 
 ---
 
